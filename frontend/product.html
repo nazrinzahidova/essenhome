@@ -79,16 +79,27 @@
     .credit-card { margin:22px 0 0; padding:18px 0 0; border-top:1px solid var(--line); }
     .credit-card h2 { margin:0 0 12px; font-size:18px; font-weight:600; }
     .credit-zero { display:inline-flex; align-items:center; margin-left:8px; padding:3px 8px; border-radius:999px; background:#e8222e; color:#fff; font-size:12px; font-weight:700; vertical-align:middle; }
+    .credit-down-payment { display:flex; align-items:flex-end; gap:12px; margin:0 0 12px; }
+    .credit-down-payment label { flex:1; display:flex; flex-direction:column; gap:5px; color:#4b5563; font-size:13px; font-weight:600; }
+    .credit-down-payment input { width:100%; box-sizing:border-box; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); }
+    .credit-remaining { margin:0; color:#6b7280; font-size:12px; white-space:nowrap; }
     .credit-panel { display:flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-    .credit-terms { flex:1; min-width:0; display:flex; align-items:flex-end; justify-content:center; gap:8px; padding:20px 8px 12px; }
-    .credit-term { position:relative; display:flex; flex-direction:column; align-items:center; }
-    .credit-term button { min-width:46px; height:40px; padding:0 7px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; color:var(--ink); font-size:12px; cursor:pointer; }
-    .credit-term button[aria-pressed="true"] { border:2px solid var(--red); color:var(--red); background:#fff; font-weight:600; }
-    .credit-term--zero::before { content:'0%'; position:absolute; top:-13px; left:50%; transform:translateX(-50%); min-width:30px; padding:2px 4px; border-radius:5px 5px 0 0; background:#fff5f5; color:var(--red); text-align:center; font-size:10px; font-weight:700; }
+    .credit-terms { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 8px; }
+    .credit-term { display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .credit-term button { width:36px; height:36px; border:0; border-radius:50%; background:#f3f4f6; color:var(--ink); font-size:12px; cursor:pointer; }
+    .credit-term button[aria-pressed="true"] { background:#303030; color:#fff; font-weight:600; }
     .credit-term button:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
     .credit-result { min-width:105px; padding:12px 8px; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; }
     .credit-result span { font-size:12px; }
     .credit-result output { font-size:20px; font-weight:600; white-space:nowrap; }
+    .birkart-card { padding-top:22px; }
+    .birkart-title { display:flex; align-items:center; gap:8px; }
+    .birkart-title img { width:32px; height:32px; object-fit:contain; border-radius:7px; }
+    .interest-free-terms { justify-content:flex-start; gap:10px; padding:20px 14px 12px; }
+    .interest-free-term { position:relative; }
+    .interest-free-term button { width:68px; height:52px; border:1px solid #e5e7eb; border-radius:9px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; }
+    .interest-free-term button[aria-pressed="true"] { border:2px solid var(--red); color:var(--red); background:#fff; font-weight:600; }
+    .interest-free-rate { position:absolute; top:-12px; left:50%; transform:translateX(-50%); min-width:36px; padding:2px 5px; border-radius:5px 5px 0 0; background:#fff5f5; color:var(--red); text-align:center; font-size:10px; font-weight:700; }
     @media (min-width:861px) and (max-width:1200px) {
       .credit-panel { flex-direction:column; }
       .credit-result { border-left:0; border-top:1px solid var(--line); flex-direction:row; gap:14px; }
@@ -99,6 +110,10 @@
       .credit-terms { gap:0; justify-content:space-between; padding:12px 8px; }
       .credit-term button { width:34px; height:34px; }
       .credit-result { border-left:0; border-top:1px solid var(--line); flex-direction:row; gap:14px; padding:12px; }
+      .credit-down-payment { align-items:stretch; flex-direction:column; gap:6px; }
+      .credit-remaining { white-space:normal; }
+      .interest-free-terms { justify-content:flex-start; gap:10px; padding:20px 14px 12px; }
+      .interest-free-term button { width:68px; height:52px; }
     }
     .washer-spec-grid { grid-auto-flow:column; grid-template-rows:repeat(17, auto); }
     .fridge-spec-grid { grid-auto-flow:column; grid-template-rows:repeat(15, auto); }
@@ -173,7 +188,7 @@
 <script src="washingmachine-specs.js?v=20260909-1"></script>
 <script src="fridge-specs.js?v=20260909-1"></script>
 <script src="stock-status.js?v=20260911-stock-delivery-1"></script>
-<script src="credit-calculator.js?v=20261205-interest-free-1"></script>
+<script src="credit-calculator.js?v=20261205-birkart-2"></script>
 <link rel="stylesheet" href="/store-header.css?v=20260909-1">
 <link rel="stylesheet" href="/account.css?v=20260910-2">
 <script defer src="/account.js?v=20260914-orders-1"></script>
@@ -421,14 +436,31 @@
             <div class="actions"><button class="action cart-btn" id="addCart" ${inStock ? '' : 'disabled'}><i class="fa-solid fa-cart-plus"></i> Səbətə əlavə et</button><button class="action buy-btn" id="buyNow" ${inStock ? '' : 'disabled'}>İndi al</button></div>
             <a class="whatsapp-btn" id="whatsappOrder" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp ilə sifariş et</a>
         <section class="credit-card" id="creditCalculator" aria-labelledby="creditTitle" hidden>
-          <h2 id="creditTitle">Hissəli alış kalkulyatoru${zeroInterestMonths.length ? ' <span class="credit-zero">3 və 6 ay 0%</span>' : ''}</h2>
+          <h2 id="creditTitle">Hissəli alış kalkulyatoru</h2>
+          <div class="credit-down-payment">
+            <label>İlkin ödəniş (₼)<input id="creditDownPayment" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+            <p class="credit-remaining" id="creditRemaining"></p>
+          </div>
           <div class="credit-panel">
             <div class="credit-terms" role="group" aria-label="Kredit müddəti">
-              ${[3,6,9,12,15,18,24].map(months => `<div class="credit-term${zeroInterestMonths.includes(months) ? ' credit-term--zero' : ''}"><button type="button" data-credit-months="${months}" aria-pressed="false" aria-label="${months} ay${zeroInterestMonths.includes(months) ? ', 0 faiz' : ''}">${months} ay</button></div>`).join('')}
+              ${[3,6,9,12,15,18,24].map(months => `<div class="credit-term"><button type="button" data-credit-months="${months}" aria-pressed="${months === 12}" aria-label="${months} ay">${months} ay</button></div>`).join('')}
             </div>
             <div class="credit-result" aria-live="polite" aria-atomic="true"><span>Aylıq ödəniş</span><output id="creditMonthly"></output></div>
           </div>
         </section>
+        ${zeroInterestMonths.length ? `<section class="credit-card birkart-card" id="interestFreeCalculator" aria-labelledby="interestFreeTitle" hidden>
+          <h2 class="birkart-title" id="interestFreeTitle"><img src="/img/birbank-visa.png" alt="BirKart"> BirKart ilə faizsiz alış <span class="credit-zero">0%</span></h2>
+          <div class="credit-down-payment">
+            <label>İlkin ödəniş (₼)<input id="interestFreeDownPayment" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+            <p class="credit-remaining" id="interestFreeRemaining"></p>
+          </div>
+          <div class="credit-panel">
+            <div class="credit-terms interest-free-terms" role="group" aria-label="BirKart faizsiz müddəti">
+              ${zeroInterestMonths.map(months => `<div class="interest-free-term"><span class="interest-free-rate">0%</span><button type="button" data-interest-free-months="${months}" aria-pressed="false" aria-label="${months} ay, 0 faiz">${months} ay</button></div>`).join('')}
+            </div>
+            <div class="credit-result" aria-live="polite" aria-atomic="true"><span>Aylıq ödəniş</span><output id="interestFreeMonthly"></output></div>
+          </div>
+        </section>` : ''}
             ${clean(item.description) ? '<section class="highlights" aria-labelledby="highlightsTitle"><h2 id="highlightsTitle">Əsas göstəricilər</h2><p class="description" id="description"></p></section>' : ''}
           </section>
         </div>
@@ -439,7 +471,8 @@
       setText('productName', item.name);
       document.getElementById('whatsappOrder').href = 'https://wa.me/994102414782?text=' + encodeURIComponent('Salam! ' + String(item.name ?? '') + ' məhsulunu sifariş etmək istəyirəm.');
       setText('price', money(item.price));
-      initCreditCalculator(item.price, zeroInterestMonths);
+      initCreditCalculator(item.price);
+      initInterestFreeCalculator(item.price, zeroInterestMonths);
       if (clean(item.description)) setText('description', item.description);
       const old = document.getElementById('oldPrice'); old.textContent = item.oldPrice ? money(item.oldPrice) : ''; old.hidden = !item.oldPrice;
       const discountEl = document.getElementById('discount'); discountEl.textContent = discount; discountEl.hidden = !discount;
