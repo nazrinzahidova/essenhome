@@ -668,16 +668,19 @@
           <div id="categorySpecsFields"></div>
         </section>
 
-        <div class="grid-2">
-          <div class="field">
-            <label for="f_discount">Endirim (istəyə bağlı)</label>
-            <input id="f_discount" placeholder="məs: -15%">
-          </div>
-          <div class="field">
-            <label for="f_installment">Taksit (istəyə bağlı)</label>
-            <input id="f_installment" placeholder="məs: 6 ay">
-          </div>
+        <div class="field">
+          <label for="f_discount">Endirim (istəyə bağlı)</label>
+          <input id="f_discount" placeholder="məs: -15%">
         </div>
+
+        <fieldset class="field" id="interestFreePlansFieldset">
+          <legend>Faizsiz bölmə</legend>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+            <label style="display:flex;align-items:center;gap:8px;margin:0"><input id="f_interestFree3" type="checkbox" value="3"> 3 ay — 0%</label>
+            <label style="display:flex;align-items:center;gap:8px;margin:0"><input id="f_interestFree6" type="checkbox" value="6"> 6 ay — 0%</label>
+          </div>
+          <p class="hint">Yalnız seçdiyiniz müddətlər məhsulun səhifəsində görünəcək. Heç biri seçilməzsə, faizsiz kalkulyator göstərilməyəcək.</p>
+        </fieldset>
 
         <div class="field">
           <label>Rənglər (istəyə bağlı)</label>

@@ -25,5 +25,28 @@ function initCreditCalculator(price) {
   update(12);
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { calculateCredit };
+function calculateInterestFree(price, months) {
+  const principal = Number(price);
+  if (!Number.isFinite(principal) || principal <= 0 || ![3, 6].includes(Number(months))) return null;
+  return { monthly: principal / Number(months) };
+}
+
+function initInterestFreeCalculator(price, availableMonths) {
+  const card = document.getElementById('interestFreeCalculator');
+  const months = [...new Set((Array.isArray(availableMonths) ? availableMonths : []).map(Number))]
+    .filter(value => [3, 6].includes(value));
+  if (!card || !months.length) return;
+  const format = value => new Intl.NumberFormat('az-AZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value) + ' ₼';
+  const buttons = card.querySelectorAll('[data-interest-free-months]');
+  function update(selectedMonths) {
+    const result = calculateInterestFree(price, selectedMonths);
+    if (!result) return;
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.interestFreeMonths) === selectedMonths)));
+    document.getElementById('interestFreeMonthly').textContent = format(result.monthly);
+  }
+  buttons.forEach(button => button.addEventListener('click', () => update(Number(button.dataset.interestFreeMonths))));
+  update(months[0]);
+}
+
+if (typeof module === 'object' && module.exports) module.exports = { calculateCredit, calculateInterestFree };
 

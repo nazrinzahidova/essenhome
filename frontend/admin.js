@@ -1163,6 +1163,8 @@ function openCreate() {
   populateBrandSelect('');
   renderColorPicker([]);
   renderAdditionalPlacements([]);
+  document.getElementById('f_interestFree3').checked = false;
+  document.getElementById('f_interestFree6').checked = false;
 }
 
 function openEdit(id) {
@@ -1194,7 +1196,11 @@ function openEdit(id) {
   populateBrandSelect(p.brand || '');
   document.getElementById('f_stock').value = p.stock;
   document.getElementById('f_discount').value = p.discount || '';
-  document.getElementById('f_installment').value = p.installment || '';
+  const interestFreeMonths = Array.isArray(p.specs?.__interestFreeMonths)
+    ? p.specs.__interestFreeMonths.map(Number)
+    : String(p.specs?.__interestFreeMonths || '').split(',').map(Number);
+  document.getElementById('f_interestFree3').checked = interestFreeMonths.includes(3);
+  document.getElementById('f_interestFree6').checked = interestFreeMonths.includes(6);
 
   renderColorPicker(parseColorsString(p.colors));
 
@@ -1257,17 +1263,18 @@ form.addEventListener('submit', async (e) => {
   fd.append('placements', JSON.stringify(collectPlacements()));
   fd.append('brand', document.getElementById('f_brand').value);
   const collectedSpecs = mergeCategorySpecs();
+  const interestFreeMonths = [3, 6].filter(months => document.getElementById(`f_interestFree${months}`).checked);
+  if (interestFreeMonths.length) collectedSpecs.__interestFreeMonths = interestFreeMonths;
+  else delete collectedSpecs.__interestFreeMonths;
   fd.append('specs', JSON.stringify(collectedSpecs));
   saveSpecsDraft(id || 'new', collectedSpecs);
   fd.append('stock', document.getElementById('f_stock').value);
 
   const oldPrice = document.getElementById('f_oldPrice').value;
   const discount = document.getElementById('f_discount').value;
-  const installment = document.getElementById('f_installment').value;
   const colors = document.getElementById('f_colors').value;
   if (oldPrice) fd.append('oldPrice', oldPrice);
   if (discount) fd.append('discount', discount);
-  if (installment) fd.append('installment', installment);
   if (colors) fd.append('colors', colors);
 
   const existingImageIds = managedImages.filter(item => item.existing).map(item => item.id);
