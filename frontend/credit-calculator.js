@@ -9,20 +9,21 @@ function calculateCredit(price, months) {
   return { monthly, annualRate };
 }
 
-function initCreditCalculator(price) {
+function initCreditCalculator(price, interestFreeMonths = []) {
   const card = document.getElementById('creditCalculator');
   if (!card) return;
   const format = value => new Intl.NumberFormat('az-AZ', { minimumFractionDigits:2, maximumFractionDigits:2 }).format(value) + ' ₼';
   const buttons = card.querySelectorAll('[data-credit-months]');
+  const zeroInterest = new Set((Array.isArray(interestFreeMonths) ? interestFreeMonths : []).map(Number).filter(months => [3, 6].includes(months)));
   function update(months) {
-    const result = calculateCredit(price, months);
+    const result = zeroInterest.has(months) ? calculateInterestFree(price, months) : calculateCredit(price, months);
     card.hidden = !result;
     if (!result) return;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.creditMonths) === months)));
     document.getElementById('creditMonthly').textContent = format(result.monthly);
   }
   buttons.forEach(button => button.addEventListener('click', () => update(Number(button.dataset.creditMonths))));
-  update(12);
+  update(zeroInterest.has(3) ? 3 : zeroInterest.has(6) ? 6 : 12);
 }
 
 function calculateInterestFree(price, months) {

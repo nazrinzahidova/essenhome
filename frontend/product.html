@@ -79,16 +79,12 @@
     .credit-card { margin:22px 0 0; padding:18px 0 0; border-top:1px solid var(--line); }
     .credit-card h2 { margin:0 0 12px; font-size:18px; font-weight:600; }
     .credit-zero { display:inline-flex; align-items:center; margin-left:8px; padding:3px 8px; border-radius:999px; background:#e8222e; color:#fff; font-size:12px; font-weight:700; vertical-align:middle; }
-    .interest-free-terms { justify-content:flex-start; gap:10px; padding:20px 14px 12px; }
-    .interest-free-term { position:relative; }
-    .interest-free-term button { width:68px; height:52px; border:1px solid #e5e7eb; border-radius:9px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; }
-    .interest-free-term button[aria-pressed="true"] { border:2px solid var(--red); color:var(--red); background:#fff; font-weight:600; }
-    .interest-free-rate { position:absolute; top:-12px; left:50%; transform:translateX(-50%); min-width:36px; padding:2px 5px; border-radius:5px 5px 0 0; background:#fff5f5; color:var(--red); text-align:center; font-size:10px; font-weight:700; }
     .credit-panel { display:flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-    .credit-terms { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 8px; }
-    .credit-term { display:flex; flex-direction:column; align-items:center; gap:4px; }
-    .credit-term button { width:36px; height:36px; border:0; border-radius:50%; background:#f3f4f6; color:var(--ink); font-size:12px; cursor:pointer; }
-    .credit-term button[aria-pressed="true"] { background:#303030; color:#fff; font-weight:600; }
+    .credit-terms { flex:1; min-width:0; display:flex; align-items:flex-end; justify-content:center; gap:8px; padding:20px 8px 12px; }
+    .credit-term { position:relative; display:flex; flex-direction:column; align-items:center; }
+    .credit-term button { min-width:46px; height:40px; padding:0 7px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; color:var(--ink); font-size:12px; cursor:pointer; }
+    .credit-term button[aria-pressed="true"] { border:2px solid var(--red); color:var(--red); background:#fff; font-weight:600; }
+    .credit-term--zero::before { content:'0%'; position:absolute; top:-13px; left:50%; transform:translateX(-50%); min-width:30px; padding:2px 4px; border-radius:5px 5px 0 0; background:#fff5f5; color:var(--red); text-align:center; font-size:10px; font-weight:700; }
     .credit-term button:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
     .credit-result { min-width:105px; padding:12px 8px; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; }
     .credit-result span { font-size:12px; }
@@ -424,15 +420,15 @@
             <div class="price-line"><span class="price" id="price"></span><span class="old-price" id="oldPrice"></span><span class="discount" id="discount"></span></div>
             <div class="actions"><button class="action cart-btn" id="addCart" ${inStock ? '' : 'disabled'}><i class="fa-solid fa-cart-plus"></i> Səbətə əlavə et</button><button class="action buy-btn" id="buyNow" ${inStock ? '' : 'disabled'}>İndi al</button></div>
             <a class="whatsapp-btn" id="whatsappOrder" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp ilə sifariş et</a>
-        ${zeroInterestMonths.length ? `<section class="credit-card" id="interestFreeCalculator" aria-labelledby="interestFreeTitle">
-          <h2 id="interestFreeTitle">Faizsiz hissəli alış <span class="credit-zero">0%</span></h2>
+        <section class="credit-card" id="creditCalculator" aria-labelledby="creditTitle" hidden>
+          <h2 id="creditTitle">Hissəli alış kalkulyatoru${zeroInterestMonths.length ? ' <span class="credit-zero">3 və 6 ay 0%</span>' : ''}</h2>
           <div class="credit-panel">
-            <div class="credit-terms interest-free-terms" role="group" aria-label="Faizsiz bölmə müddəti">
-              ${zeroInterestMonths.map(months => `<div class="interest-free-term"><span class="interest-free-rate">0%</span><button type="button" data-interest-free-months="${months}" aria-pressed="false" aria-label="${months} ay, 0 faiz">${months} ay</button></div>`).join('')}
+            <div class="credit-terms" role="group" aria-label="Kredit müddəti">
+              ${[3,6,9,12,15,18,24].map(months => `<div class="credit-term${zeroInterestMonths.includes(months) ? ' credit-term--zero' : ''}"><button type="button" data-credit-months="${months}" aria-pressed="false" aria-label="${months} ay${zeroInterestMonths.includes(months) ? ', 0 faiz' : ''}">${months} ay</button></div>`).join('')}
             </div>
-            <div class="credit-result" aria-live="polite" aria-atomic="true"><span>Aylıq ödəniş</span><output id="interestFreeMonthly"></output></div>
+            <div class="credit-result" aria-live="polite" aria-atomic="true"><span>Aylıq ödəniş</span><output id="creditMonthly"></output></div>
           </div>
-        </section>` : ''}
+        </section>
             ${clean(item.description) ? '<section class="highlights" aria-labelledby="highlightsTitle"><h2 id="highlightsTitle">Əsas göstəricilər</h2><p class="description" id="description"></p></section>' : ''}
           </section>
         </div>
@@ -443,7 +439,7 @@
       setText('productName', item.name);
       document.getElementById('whatsappOrder').href = 'https://wa.me/994102414782?text=' + encodeURIComponent('Salam! ' + String(item.name ?? '') + ' məhsulunu sifariş etmək istəyirəm.');
       setText('price', money(item.price));
-      initInterestFreeCalculator(item.price, zeroInterestMonths);
+      initCreditCalculator(item.price, zeroInterestMonths);
       if (clean(item.description)) setText('description', item.description);
       const old = document.getElementById('oldPrice'); old.textContent = item.oldPrice ? money(item.oldPrice) : ''; old.hidden = !item.oldPrice;
       const discountEl = document.getElementById('discount'); discountEl.textContent = discount; discountEl.hidden = !discount;
