@@ -753,6 +753,9 @@ function activeSpecificationTemplate() {
   if (subcategory === 'smart saatlar' || subcategory === 'apple smart saatları') {
     return { title: 'Smart saat xüsusiyyətləri', groups: SMARTWATCH_SPEC_GROUPS };
   }
+  if (subcategory === 'smart eynəklər') {
+    return { title: 'Smart eynək xüsusiyyətləri', groups: SMART_GLASSES_SPEC_GROUPS };
+  }
   if (subcategory === 'smartfonlar' || subcategory === 'apple smartfonları') {
     return { title: 'Smartfon xüsusiyyətləri', groups: SMARTPHONE_SPEC_GROUPS };
   }
