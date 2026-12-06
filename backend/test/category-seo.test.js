@@ -81,6 +81,10 @@ test('product pages expose each saved specification and use meaningful search hi
  assert.equal(structured(custom).additionalProperty.length,6);
  const generated=render('Elleti VC 2060',{'Bişirmə səthinin materialı':'Şüşə-keramika'},{seoDescription:'Elleti VC 2060 — nağd və kreditlə əldə edin'});
  assert.match(generated,/name="description" content="[^"]*Bişirmə səthinin materialı: Şüşə-keramika/);
+ const camera=render('Canon PowerShot G7 X Mark III',{'Meqapiksel sayı':'20.1 MP','Maksimal görüntü imkanı':'3840 × 2160','Video çəkiliş keyfiyyəti':'4K UHD','__interestFreeMonths':[3,6]},{seoDescription:'Canon PowerShot G7 X Mark III — Fotoaparatlar. Qiymət: 150.00 AZN. Essen Home-dan nağd və kreditlə sifariş edin.'});
+ assert.match(camera,/<title>Canon PowerShot G7 X Mark III — 20.1 MP \| Essen Home<\/title>/);
+ assert.match(camera,/name="description" content="Canon PowerShot G7 X Mark III — 20.1 MP\. Meqapiksel sayı: 20.1 MP, Görüntü imkanı: 3840 × 2160, Video keyfiyyəti: 4K UHD/);
+ assert.doesNotMatch(camera,/__interestFreeMonths/);
  const empty=render('Unspecified product',null);
  assert.match(empty,/<title>Unspecified product — qiyməti və kreditlə satış \| Essen Home<\/title>/);
  assert.equal(structured(empty).additionalProperty,undefined);

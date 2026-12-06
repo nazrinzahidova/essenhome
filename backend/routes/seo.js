@@ -49,7 +49,13 @@ function renderProduct(template, product) {
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
   const specificationDescription = `${searchName}. ${summary.join(', ')}. Essen Home.`;
   const savedDescription = item.seoDescription?.trim();
-  const customDescription = summary.length && savedDescription === `${item.name} — nağd və kreditlə əldə edin` ? '' : savedDescription;
+  const generatedDescription = savedDescription && (
+    savedDescription === `${item.name} — nağd və kreditlə əldə edin` ||
+    (savedDescription.startsWith(`${item.name} — `) &&
+      savedDescription.includes('Qiymət:') &&
+      savedDescription.endsWith('Essen Home-dan nağd və kreditlə sifariş edin.'))
+  );
+  const customDescription = summary.length && generatedDescription ? '' : savedDescription;
   const description = customDescription || (summary.length ? specificationDescription : defaultDescription);
   const metaDescription = customDescription || (description.length <= 170 ? description : description.slice(0, 170).replace(/\s+\S*$/, '') + '…');
   let image;

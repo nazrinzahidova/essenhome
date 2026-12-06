@@ -4,6 +4,7 @@ const headlineFields = [
   [/^daxili yaddaş$|^yaddaş tutumu$|^ssd tutumu$/, 'Yaddaş'],
   [/^ümumi (faydalı )?(həcm|tutum)$|^tutum(u)?$|^həcm(i)?$|^kasanın həcmi$|^su qabının həcmi$/, 'Tutum'],
   [/^meqapiksel sayı$/, 'Meqapiksel sayı'],
+  [/^maksimal işləmə müddəti$/, 'İşləmə müddəti'],
   [/^səmərəlilik$/, 'Səmərəlilik'],
   [/^soyutma (rejiminin )?gücü$|^güc(ü)?$/, 'Güc'],
   [/^ocaq sayı$|^akkumulyatorun tutumu$|^batareya tutumu$|^platforma$|^uyğunluq$/, null]
@@ -21,7 +22,10 @@ const summaryFields = [
   [/^maksimal görüntü imkanı$/, 'Görüntü imkanı'],
   [/^video çəkiliş keyfiyyəti$/, 'Video keyfiyyəti'],
   [/^matrisin növü$/, 'Matris'],
-  [/^fokus məsafəsi$/, 'Fokus məsafəsi']
+  [/^fokus məsafəsi$/, 'Fokus məsafəsi'],
+  [/^uyğunluq$/, 'Uyğunluq'],
+  [/^interfeys$/, 'İnterfeys'],
+  [/^linzanın rəngi$/, 'Linzanın rəngi']
 ];
 
 function specValue(value) {
@@ -36,7 +40,7 @@ function specValue(value) {
 function productSpecifications(specs) {
   if (!specs || typeof specs !== 'object' || Array.isArray(specs)) return [];
   return Object.entries(specs).map(([name, value]) => [name.trim(), specValue(value)])
-    .filter(([name, value]) => name && name.toLocaleLowerCase('az') !== 'sku' && value);
+    .filter(([name, value]) => name && !name.startsWith('__') && name.toLocaleLowerCase('az') !== 'sku' && value);
 }
 
 function televisionModelName(item) {
