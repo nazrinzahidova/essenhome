@@ -3,6 +3,7 @@ const headlineFields = [
   [/^ekranın diaqonalı$|^ekran ölçüsü$|^ekran$/, 'Ekran'],
   [/^daxili yaddaş$|^yaddaş tutumu$|^ssd tutumu$/, 'Yaddaş'],
   [/^ümumi (faydalı )?(həcm|tutum)$|^tutum(u)?$|^həcm(i)?$|^kasanın həcmi$|^su qabının həcmi$/, 'Tutum'],
+  [/^meqapiksel sayı$/, 'Meqapiksel sayı'],
   [/^səmərəlilik$/, 'Səmərəlilik'],
   [/^soyutma (rejiminin )?gücü$|^güc(ü)?$/, 'Güc'],
   [/^ocaq sayı$|^akkumulyatorun tutumu$|^batareya tutumu$|^platforma$|^uyğunluq$/, null]
@@ -16,7 +17,11 @@ const summaryFields = [
   [/^prosessor(un növü)?$|^maksimal sıxma sürəti$|^tezlik$|^rəng$|^batareya tutumu$|^enerji istifadə sinfi$/, null],
   [/^ekran filtr texnologiyası$|^displey növü$|^panel növü$/, 'Ekran texnologiyası'],
   [/^əməliyyat sistemi$/, 'Əməliyyat sistemi'],
-  [/^əsas kamera$/, 'Əsas kamera']
+  [/^əsas kamera$/, 'Əsas kamera'],
+  [/^maksimal görüntü imkanı$/, 'Görüntü imkanı'],
+  [/^video çəkiliş keyfiyyəti$/, 'Video keyfiyyəti'],
+  [/^matrisin növü$/, 'Matris'],
+  [/^fokus məsafəsi$/, 'Fokus məsafəsi']
 ];
 
 function specValue(value) {
