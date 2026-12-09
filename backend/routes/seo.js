@@ -192,7 +192,9 @@ function createSeoRouter(prisma) {
     res.set('Cache-Control', 'no-store').type('html').send(html);
     } catch (error) { console.error('Catalog SEO failed:', error.message); unavailable(res); }
   });
-  router.get('/robots.txt', (_req, res) => res.type('text').send(`User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`));
+  // Keep ChatGPT Search explicitly crawlable. OAI-SearchBot is independent from
+  // model-training crawlers, so this does not require granting any extra training use.
+  router.get('/robots.txt', (_req, res) => res.type('text').send(`User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`));
   router.get('/sitemap.xml', async (_req, res) => {
     try {
       const count = await prisma.product.count();
@@ -203,7 +205,7 @@ function createSeoRouter(prisma) {
   });
   router.get('/sitemap-pages.xml', async (_req, res) => {
     try {
-      const urls = new Set(['/', '/catalog.html', '/delivery-returns.html', '/haqqimizda.html', '/korporativ-satislar.html', '/topdan-satislar.html', '/vakansiyalar.html']);
+      const urls = new Set(['/', '/catalog.html', '/delivery-returns.html', '/haqqimizda.html', '/korporativ-satislar.html', '/topdan-satislar.html', '/vakansiyalar.html', '/ai-shopping-guide.html']);
       for (const item of await catalogProducts()) {
         if (isEssenProduct(item)) urls.add(ESSEN_CATALOG);
         for (const place of [{ category: item.category, subcategory: item.subcategory }, ...(item.placements || [])]) {
