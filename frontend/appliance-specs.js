@@ -3192,6 +3192,48 @@ const APPLIANCE_SPEC_SCHEMAS = [
   ]
 },
 {
+  "category": "Qazan dəsti",
+  "aliases": ["Qazan dəstləri"],
+  "rows": 7,
+  "keys": [
+    "Brend",
+    "Diametr",
+    "Daxili örtük",
+    "Növ",
+    "Qapaq",
+    "Tutacaqların materialı",
+    "Qapağın materialı",
+    "Rəng",
+    "Dəstdə əşya sayı",
+    "Çıxarıla bilən tutacaqlar",
+    "Xarici örtük",
+    "Xüsusiyyətlər",
+    "Həcm",
+    "Uyğun bişirmə səthi"
+  ],
+  "title": "Qazan dəsti — xüsusiyyətlər",
+  "automaticType": "Qazan dəsti",
+  "groups": [
+    {
+      "title": "Ətraflı məlumat",
+      "fields": [
+        { "key": "Diametr", "placeholder": "məs: 18, 20, 24, 28 sm" },
+        { "key": "Daxili örtük", "placeholder": "məs: Qranit" },
+        { "key": "Qapaq", "type": "boolean" },
+        { "key": "Tutacaqların materialı", "placeholder": "məs: Metal" },
+        { "key": "Qapağın materialı", "placeholder": "məs: Şüşə" },
+        { "key": "Rəng", "placeholder": "məs: Krem" },
+        { "key": "Dəstdə əşya sayı", "placeholder": "məs: 10" },
+        { "key": "Çıxarıla bilən tutacaqlar", "type": "boolean" },
+        { "key": "Xarici örtük", "placeholder": "məs: Qranit" },
+        { "key": "Xüsusiyyətlər", "placeholder": "məs: Qabyuyan maşında yuyula bilər" },
+        { "key": "Həcm", "placeholder": "məs: 0.65 lt; 0.9 lt; 1.25 lt" },
+        { "key": "Uyğun bişirmə səthi", "placeholder": "məs: Qaz" }
+      ]
+    }
+  ]
+},
+{
   "category": "Robot tozsoranlar",
   "rows": 11,
   "keys": [

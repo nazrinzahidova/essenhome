@@ -2,6 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const read=name=>fs.readFileSync(path.join(__dirname,'../../frontend',name),'utf8');
 for(const [file,category,fn,count,split] of [
 ['appliance','Qabyuyan maşınlar','applianceSpecEntries',35,'Dərinlik'],['appliance','Dispenserlər','applianceSpecEntries',18,'Növ'],['appliance','Ətçəkən maşınlar','applianceSpecEntries',15,'Korpusun materialı'],['appliance','Mikserlər','applianceSpecEntries',15,'Turbo rejim'],['appliance','Tosterlər','applianceSpecEntries',13,'Bölmələrin sayı'],['appliance','Fritoz','applianceSpecEntries',16,'İstehsalçı ölkə'],['appliance','Ütülər','applianceSpecEntries',21,'Su qabının həcmi'],
+['appliance','Qazan dəsti','applianceSpecEntries',14,'Uyğun bişirmə səthi'],
 ["appliance","Sendviç və vafli hazırlayan","applianceSpecEntries",14,"Həddindən artıq qızmaya qarşı qorunma"],
 ["appliance","Tikiş maşınları","applianceSpecEntries",15,"Tikiş sürəti"],
 ["appliance","Buxarlı generatorlar","applianceSpecEntries",22,"Su qabının həcmi"],
@@ -29,7 +30,7 @@ for(const [file,category,fn,count,split] of [
  for(const f of ['washingmachine','fridge','freezer'])vm.runInContext(read(f+'-specs.js'),ctx);
  vm.runInContext(read('appliance-specs.js'),ctx);
  const admin=read('admin.js');vm.runInContext(admin.slice(admin.indexOf('function activeSpecificationTemplate()'),admin.indexOf('// ============== RƏNG SEÇİCİSİ')),ctx);
- ctx.renderCategorySpecs({});assert(visible);assert.equal((nodes.categorySpecsFields.innerHTML.match(/class="category-spec-input"/g)||[]).length,count-(category==='Robot tozsoranlar'?2:1));
+ ctx.renderCategorySpecs({});assert(visible);assert.equal((nodes.categorySpecsFields.innerHTML.match(/class="category-spec-input"/g)||[]).length,count-(['Robot tozsoranlar','Qazan dəsti'].includes(category)?2:1));
  const [firstKey,secondKey]=ctx.activeSpecificationTemplate().groups[0].fields.slice(0,2).map(field=>field.key);
  inputs=[{dataset:{specKey:firstKey},value:'Ağ'},{dataset:{specKey:secondKey},value:'36 ay'}];let saved=ctx.mergeCategorySpecs();if(category==='Robot tozsoranlar')assert.equal(saved.Növ,'Robot tozsoran');ctx.renderCategorySpecs(saved);assert(nodes.categorySpecsFields.innerHTML.includes('value="36 ay"'));
  ctx.preservedProductSpecs=saved;inputs[0].value='Boz';inputs[1].value='';const edited=ctx.mergeCategorySpecs();assert.equal(edited[firstKey],'Boz');assert(!(secondKey in edited));assert.equal(edited.SKU,'keep');
