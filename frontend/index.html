@@ -80,10 +80,12 @@
     #hero-swiper-wrap .campaign-wide { width: 100%; aspect-ratio: auto; }
     #hero-swiper-wrap .campaign-wide { position: relative; isolation: isolate; background: #790000; }
     #hero-swiper-wrap .campaign-wide img { object-fit: cover; }
-    /* Keep the logo area of square campaign creatives visible; crop only at the bottom. */
+    /* Preserve every part of square campaign creatives in the landscape hero frame. */
     #hero-swiper-wrap .campaign-wide.campaign-square,
     #hero-swiper-wrap .campaign-wide.campaign-square img { width: 100% !important; height: 100% !important; }
-    #hero-swiper-wrap .campaign-wide.campaign-square img { object-fit: cover !important; object-position: center top; }
+    #hero-swiper-wrap .campaign-wide.campaign-square { background: #eef0f5; }
+    #hero-swiper-wrap .campaign-wide.campaign-square::before { content: ''; position: absolute; inset: -20px; z-index: 0; background: var(--campaign-image) center / cover no-repeat; filter: blur(18px); transform: scale(1.08); opacity: .55; }
+    #hero-swiper-wrap .campaign-wide.campaign-square img { position: relative; z-index: 1; object-fit: contain !important; }
     #hero-swiper-wrap .campaignSwiper .swiper-slide { transition-property: transform, opacity; }
     #hero-swiper-wrap .campaign-single-active .swiper-slide:not(.swiper-slide-active) { opacity: 0; }
     #hero-swiper-wrap .campaign-static,
@@ -730,7 +732,7 @@
     <div class="swiper campaignSwiper h-full" aria-label="Kampaniya posterləri">
       <div class="swiper-wrapper">
         <div class="swiper-slide campaign-wide"><img src="img/promotions/jvc-wg-nldf06h5s-new-year-sale.png" alt="Paltaryuyan JVC WG-NLDF06H5S — 499,99 ₼" width="1420" height="1108" fetchpriority="high" draggable="false"></div>
-        <div class="swiper-slide campaign-wide campaign-square"><img src="img/promotions/honor-600-pro-winter-showcase.png" alt="HONOR 600 Pro 12GB/256GB Gold və HONOR Choice Earbuds X8 White" width="1254" height="1254" draggable="false"></div>
+        <div class="swiper-slide campaign-wide campaign-square" style="--campaign-image:url('img/promotions/honor-600-pro-winter-promotion.png')"><img src="img/promotions/honor-600-pro-winter-promotion.png" alt="HONOR 600 Pro 12GB/256GB Gold və HONOR Choice Earbuds X8 White — 1939,99 ₼" width="1254" height="1254" draggable="false"></div>
       </div>
       <button type="button" class="campaign-prev absolute left-2 top-1/2 z-10 h-9 w-9 -translate-y-1/2 rounded-full border border-gray-200 bg-white shadow" aria-label="Əvvəlki poster">←</button>
       <button type="button" class="campaign-next absolute right-2 top-1/2 z-10 h-9 w-9 -translate-y-1/2 rounded-full border border-gray-200 bg-white shadow" aria-label="Növbəti poster">→</button>
