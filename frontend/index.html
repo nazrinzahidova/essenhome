@@ -723,8 +723,13 @@
   </div>
 
   <div class="w-full lg:w-[700px] h-[280px] sm:h-[380px] lg:h-[550px] border border-gray-300 rounded-2xl shrink-0 overflow-hidden" id="hero-swiper-wrap" aria-label="Yeni il kampaniyası">
-    <div class="campaign-static">
-      <img src="img/promotions/jvc-wg-nldf06h5s-new-year-sale.png" alt="Paltaryuyan JVC WG-NLDF06H5S — 499,99 ₼" width="1420" height="1108" fetchpriority="high">
+    <div class="swiper campaignSwiper h-full" aria-label="Kampaniya posterləri">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide campaign-wide"><img src="img/promotions/jvc-wg-nldf06h5s-new-year-sale.png" alt="Paltaryuyan JVC WG-NLDF06H5S — 499,99 ₼" width="1420" height="1108" fetchpriority="high" draggable="false"></div>
+        <div class="swiper-slide campaign-wide"><img src="img/promotions/honor-600-pro-winter-deal.png" alt="HONOR 600 Pro 12GB/256GB Gold və HONOR Choice Earbuds X8 White — 1939,99 ₼" width="1254" height="1254" draggable="false"></div>
+      </div>
+      <button type="button" class="campaign-prev absolute left-2 top-1/2 z-10 h-9 w-9 -translate-y-1/2 rounded-full border border-gray-200 bg-white shadow" aria-label="Əvvəlki poster">←</button>
+      <button type="button" class="campaign-next absolute right-2 top-1/2 z-10 h-9 w-9 -translate-y-1/2 rounded-full border border-gray-200 bg-white shadow" aria-label="Növbəti poster">→</button>
     </div>
   </div>
 
@@ -1135,6 +1140,13 @@
     document.getElementById('mobile-drawer').classList.remove('open');
     document.getElementById('mobile-overlay').classList.remove('open');
   }
+
+  new Swiper('.campaignSwiper', {
+    loop: true,
+    autoplay: { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
+    navigation: { prevEl: '.campaign-prev', nextEl: '.campaign-next' },
+    a11y: { prevSlideMessage: 'Əvvəlki poster', nextSlideMessage: 'Növbəti poster' },
+  });
 
   var bannerSwiper = new Swiper(".bannerSwiper", {
     loop: true,
