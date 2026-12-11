@@ -189,7 +189,9 @@ const CATEGORY_TREE = {
     { group: "Su və qida qabları", items: ["Portativ su qabları","Avtomatik qidalandırıcı"] }
   ],
 
-  "Təmir tikinti": [],
+  "Təmir tikinti": [
+    { group: "Divar örtükləri", items: ["Divar kağızları"] }
+  ],
   "Ev və bağ": [],
   "Geyim və aksesuarlar": [],
   "Xidmətlər, abunəlik və soft": [],

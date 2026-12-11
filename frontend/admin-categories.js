@@ -289,7 +289,9 @@ const ADMIN_CATEGORY_TREE = {
   "İdman və əyləncə": [],
   "Uşaq aləmi": [],
   "Ev heyvanları üçün məhsullar": [],
-  "Təmir tikinti": [],
+  "Təmir tikinti": [
+    { group: "Divar örtükləri", items: ["Divar kağızları"] }
+  ],
   "Ev və bağ": [],
 };
 

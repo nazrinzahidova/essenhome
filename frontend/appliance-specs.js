@@ -3289,6 +3289,29 @@ const APPLIANCE_SPEC_SCHEMAS = [
       ]
     }
   ]
+},
+{
+  "category": "Divar kağızları",
+  "rows": 3,
+  "keys": [
+    "Brend",
+    "Tərkib",
+    "Ölçüləri",
+    "Ölçüləri (E × U)",
+    "Məhsulun növü"
+  ],
+  "title": "Divar kağızları — xüsusiyyətlər",
+  "groups": [
+    {
+      "title": "Ətraflı məlumat",
+      "fields": [
+        { "key": "Tərkib", "label": "Tərkib", "placeholder": "Məsələn: Kağız" },
+        { "key": "Ölçüləri", "label": "Ölçüləri", "placeholder": "Məsələn: -" },
+        { "key": "Ölçüləri (E × U)", "label": "Ölçüləri (E × U)", "placeholder": "Məsələn: 1.06 × 10 m" },
+        { "key": "Məhsulun növü", "label": "Məhsulun növü", "placeholder": "Məsələn: Yuyulabilən" }
+      ]
+    }
+  ]
 }
 ];
 function applianceSpecification(item) {
