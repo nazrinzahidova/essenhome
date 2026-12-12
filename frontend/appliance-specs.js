@@ -3291,6 +3291,55 @@ const APPLIANCE_SPEC_SCHEMAS = [
   ]
 },
 {
+  "category": "Ani çap fotoaparatları",
+  "rows": 9,
+  "keys": [
+    "Brend",
+    "Bluetooth",
+    "Çap etmə sürəti",
+    "Ölçüləri",
+    "Maksimal icazə",
+    "Maksimal işləmə müddəti",
+    "İnterfeys",
+    "Avtomatik işıqlandırma",
+    "Selfi üçün güzgü",
+    "Akkumulyatorun növü",
+    "İstifadə olunmuş fotolent",
+    "Akkumulyatorun tutumu",
+    "Hi-Key funksiyası",
+    "Təsvirin formatı",
+    "Fokus məsafəsi",
+    "Rəng",
+    "Rəngli çap",
+    "Zəmanət"
+  ],
+  "title": "Ani çap fotoaparatı — xüsusiyyətlər",
+  "groups": [
+    {
+      "title": "Ətraflı məlumat",
+      "fields": [
+        { "key": "Bluetooth", "type": "boolean" },
+        { "key": "Çap etmə sürəti", "placeholder": "məs: 90 san" },
+        { "key": "Ölçüləri", "placeholder": "məs: 105.5 × 124.7 × 67.6 mm" },
+        { "key": "Maksimal icazə", "placeholder": "məs: Yox" },
+        { "key": "Maksimal işləmə müddəti", "placeholder": "məs: 100 şəkilədək" },
+        { "key": "İnterfeys", "placeholder": "məs: Yox" },
+        { "key": "Avtomatik işıqlandırma", "type": "boolean" },
+        { "key": "Selfi üçün güzgü", "type": "boolean" },
+        { "key": "Akkumulyatorun növü", "placeholder": "məs: 2 × AA" },
+        { "key": "İstifadə olunmuş fotolent", "placeholder": "məs: Fujifilm Instax mini Instant" },
+        { "key": "Akkumulyatorun tutumu", "placeholder": "məs: Yox" },
+        { "key": "Hi-Key funksiyası", "type": "boolean" },
+        { "key": "Təsvirin formatı", "placeholder": "məs: 62 × 46 mm" },
+        { "key": "Fokus məsafəsi", "placeholder": "məs: 60 mm" },
+        { "key": "Rəng", "placeholder": "məs: Ağ" },
+        { "key": "Rəngli çap", "type": "boolean" },
+        { "key": "Zəmanət", "placeholder": "məs: 24 ay" }
+      ]
+    }
+  ]
+},
+{
   "category": "Divar kağızları",
   "rows": 3,
   "keys": [

@@ -3,6 +3,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,'../../frontend',name),'utf
 for(const [file,category,fn,count,split] of [
 ['appliance','Qabyuyan maşınlar','applianceSpecEntries',35,'Dərinlik'],['appliance','Dispenserlər','applianceSpecEntries',18,'Növ'],['appliance','Ətçəkən maşınlar','applianceSpecEntries',15,'Korpusun materialı'],['appliance','Mikserlər','applianceSpecEntries',15,'Turbo rejim'],['appliance','Tosterlər','applianceSpecEntries',13,'Bölmələrin sayı'],['appliance','Fritoz','applianceSpecEntries',16,'İstehsalçı ölkə'],['appliance','Ütülər','applianceSpecEntries',21,'Su qabının həcmi'],
 ['appliance','Qazan dəsti','applianceSpecEntries',14,'Rəng'],
+['appliance','Ani çap fotoaparatları','applianceSpecEntries',18,'Akkumulyatorun növü'],
 ['appliance','Divar kağızları','applianceSpecEntries',5,'Ölçüləri (E × U)'],
 ["appliance","Sendviç və vafli hazırlayan","applianceSpecEntries",14,"Həddindən artıq qızmaya qarşı qorunma"],
 ["appliance","Tikiş maşınları","applianceSpecEntries",15,"Tikiş sürəti"],
