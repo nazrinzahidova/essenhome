@@ -15,7 +15,32 @@ const CATEGORY_SEARCH_TERMS = {
   'Elektromobillər': {
     title: 'Elektromobillər və elektromotolar — uşaq üçün maşınlar | Essen Home',
     description: 'Uşaq üçün elektromobil, elektromoto və akkumulyatorlu maşın modellərini Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
-    keywords: 'elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili'
+    keywords: 'elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili',
+    productContext: 'Uşaqlar üçün elektromobil və elektromoto seçimləri.'
+  },
+  'Ani çap fotoaparatları': {
+    title: 'Ani çap fotoaparatları — Instax və Polaroid qiymətləri | Essen Home',
+    description: 'Fujifilm Instax, Polaroid və ani çap fotoaparatlarını Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
+    keywords: 'ani çap fotoaparatı, instax, polaroid, instant kamera, fujifilm instax',
+    productContext: 'Ani çap fotoaparatı, Instax və Polaroid modelləri.'
+  },
+  'Fotoaparatlar': {
+    title: 'Fotoaparatlar — Canon, Sony və kamera qiymətləri | Essen Home',
+    description: 'Canon, Sony və digər fotoaparat modellərini Essen Home-da qiymətləri ilə seçin. Foto və video üçün kameraları nağd və kreditlə sifariş edin.',
+    keywords: 'fotoaparat, kamera, canon fotoaparat, sony kamera, rəqəmsal fotoaparat',
+    productContext: 'Foto və video üçün rəqəmsal fotoaparat və kamera seçimləri.'
+  },
+  'Smart eynəklər': {
+    title: 'Smart eynəklər — Ray-Ban Meta və ağıllı eynək qiymətləri | Essen Home',
+    description: 'Ray-Ban Meta və digər smart eynəkləri Essen Home-da qiymətləri ilə seçin. Ağıllı eynəkləri nağd və kreditlə sifariş edin.',
+    keywords: 'smart eynək, ağıllı eynək, ray-ban meta, meta glasses, kamera eynəyi',
+    productContext: 'Ağıllı eynək və smart eynək modelləri.'
+  },
+  'Çıraqlar': {
+    title: 'Çıraqlar və işıqlandırma — qiymətlər | Essen Home',
+    description: 'Ev üçün çıraq və işıqlandırma modellərini Essen Home-da qiymətləri ilə seçin. Rahat və müasir işıqlandırma həllərini sifariş edin.',
+    keywords: 'çıraq, işıqlandırma, ev üçün çıraq, lampa, dekorativ işıqlandırma',
+    productContext: 'Ev üçün çıraq və müasir işıqlandırma seçimləri.'
   }
 };
 const PAGE_SIZE = 45000;
@@ -54,9 +79,7 @@ function renderProduct(template, product) {
   // Keep automatically generated titles purchase-intent focused. Product names and
   // model numbers stay intact, while "qiyməti" matches the way shoppers search.
   const title = customTitle || (headline || displayName !== item.name ? `${displayName} — qiyməti | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
-  const categoryContext = item.subcategory === 'Elektromobillər'
-    ? 'Uşaqlar üçün elektromobil və elektromoto seçimləri.'
-    : '';
+  const categoryContext = CATEGORY_SEARCH_TERMS[item.subcategory]?.productContext || '';
   const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
   const specificationDescription = `${searchName}. ${summary.join(', ')}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
@@ -81,7 +104,7 @@ function renderProduct(template, product) {
     ...(model ? { model: String(model) } : {}),
     ...(image ? { image: [image] } : {}),
     ...(item.brand ? { brand: { '@type': 'Brand', name: item.brand } } : {}),
-    ...(item.subcategory === 'Elektromobillər' ? { keywords: CATEGORY_SEARCH_TERMS.Elektromobillər.keywords } : {}),
+    ...(CATEGORY_SEARCH_TERMS[item.subcategory] ? { keywords: CATEGORY_SEARCH_TERMS[item.subcategory].keywords } : {}),
     ...(specs.length ? { additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) } : {}),
     offers: { '@type': 'Offer', url, priceCurrency: 'AZN', price: item.price,
       itemCondition: 'https://schema.org/NewCondition',

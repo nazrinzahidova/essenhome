@@ -99,4 +99,7 @@ test('product pages expose each saved specification and use meaningful search hi
  assert.match(empty,/<title>Unspecified product — qiyməti və kreditlə satış \| Essen Home<\/title>/);
  assert.equal(structured(empty).additionalProperty,undefined);
  assert.doesNotMatch(empty,/id="productHighlights"/);
+ const instant=render('Fujifilm Instax Mini 13',null,{subcategory:'Ani çap fotoaparatları'});
+ assert.match(instant,/Ani çap fotoaparatı, Instax və Polaroid modelləri/);
+ assert.equal(structured(instant).keywords,'ani çap fotoaparatı, instax, polaroid, instant kamera, fujifilm instax');
 });
