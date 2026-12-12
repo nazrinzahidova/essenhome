@@ -150,7 +150,7 @@ const CATEGORY_TREE = {
     { group: "Nəqliyyat", items: ["Velosipedlər","Velosiped aksesuarları","Mopedlər","Uşaq üçün skuterlər","Kvadrosikl"] },
     { group: "Texniki dəstək", items: [] },
     { group: "Qulluq vasitələri", items: ["Qulluq və təmizlik vasitələri"] },
-    { group: "Elektronəqliyyat", items: ["Elektrosamokatlar","Elektroskeytlər"] },
+    { group: "Elektronəqliyyat", items: ["Elektromobillər","Elektrosamokatlar","Elektroskeytlər"] },
     { group: "Ehtiyat hissələri", items: ["Akkumulyatorlar","İşıqlandırma avadanlıqları"] },
     { group: "Avtomobil aksesuarları", items: ["Sükan örtükləri","Avtomobil ayaqaltıları","Telefon tutacaqları"] },
     { group: "Yağlar və mayelər", items: ["Mühərrik yağları","Hidravlik yağlar","Sürət qutusu yağları","Antifrizlər","Əyləc mayeləri"] },

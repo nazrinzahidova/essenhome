@@ -285,7 +285,9 @@ const ADMIN_CATEGORY_TREE = {
       items: ["Yataq otağı dəstləri","Yataq otağı dolabları","Çarpayılar","Trümolar","Tumbalar","Boy aynaları",]
     },
   ],
-  "Nəqliyyat": [],
+  "Nəqliyyat": [
+    { group: "Elektronəqliyyat", items: ["Elektromobillər"] }
+  ],
   "İdman və əyləncə": [],
   "Uşaq aləmi": [],
   "Ev heyvanları üçün məhsullar": [],
