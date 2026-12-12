@@ -11,6 +11,13 @@ const ESSEN_CATALOG = '/catalog.html?brand=Essen';
 const ESSEN_HEADING = 'Essen məişət texnikası';
 const isEssenProduct = item => item.brand?.trim().toLowerCase() === 'essen';
 const displayCategoryName = name => name === 'İran sobaları' ? 'Sobalar' : name;
+const CATEGORY_SEARCH_TERMS = {
+  'Elektromobillər': {
+    title: 'Elektromobillər və elektromotolar — uşaq üçün maşınlar | Essen Home',
+    description: 'Uşaq üçün elektromobil, elektromoto və akkumulyatorlu maşın modellərini Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
+    keywords: 'elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili'
+  }
+};
 const PAGE_SIZE = 45000;
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const productUrl = item => ORIGIN + productPath(item);
@@ -47,7 +54,10 @@ function renderProduct(template, product) {
   // Keep automatically generated titles purchase-intent focused. Product names and
   // model numbers stay intact, while "qiyməti" matches the way shoppers search.
   const title = customTitle || (headline || displayName !== item.name ? `${displayName} — qiyməti | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
-  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
+  const categoryContext = item.subcategory === 'Elektromobillər'
+    ? 'Uşaqlar üçün elektromobil və elektromoto seçimləri.'
+    : '';
+  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
   const specificationDescription = `${searchName}. ${summary.join(', ')}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
   const savedDescription = item.seoDescription?.trim();
@@ -71,6 +81,7 @@ function renderProduct(template, product) {
     ...(model ? { model: String(model) } : {}),
     ...(image ? { image: [image] } : {}),
     ...(item.brand ? { brand: { '@type': 'Brand', name: item.brand } } : {}),
+    ...(item.subcategory === 'Elektromobillər' ? { keywords: CATEGORY_SEARCH_TERMS.Elektromobillər.keywords } : {}),
     ...(specs.length ? { additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) } : {}),
     offers: { '@type': 'Offer', url, priceCurrency: 'AZN', price: item.price,
       itemCondition: 'https://schema.org/NewCondition',
@@ -167,10 +178,11 @@ function createSeoRouter(prisma) {
     if (subcategory) params.set('subcategory', subcategory);
     const url = ORIGIN + (essenCatalog ? ESSEN_CATALOG : '/catalog.html' + (params.size ? '?' + params.toString() : ''));
     const label = essenCatalog ? ESSEN_HEADING : displayCategoryName(subcategory || category) || 'Məişət texnikası və elektronika';
-    const title = `${essenCatalog ? label : displayCategoryName(subcategory || category) || 'Məhsul kataloqu'} — qiymətlər və kreditlə satış | Essen Home`;
-    const description = essenCatalog
+    const taxonomy = CATEGORY_SEARCH_TERMS[subcategory || category];
+    const title = taxonomy?.title || `${essenCatalog ? label : displayCategoryName(subcategory || category) || 'Məhsul kataloqu'} — qiymətlər və kreditlə satış | Essen Home`;
+    const description = taxonomy?.description || (essenCatalog
       ? 'Essen brendinin məişət texnikası modellərinə, qiymətlərinə və xüsusiyyətlərinə baxın. Essen Home mağazası Xırdalanda yerləşir.'
-      : `${label}: modelləri, qiymətləri və xüsusiyyətləri müqayisə edin. Essen Home-da nağd və kreditlə əldə edin.`;
+      : `${label}: modelləri, qiymətləri və xüsusiyyətləri müqayisə edin. Essen Home-da nağd və kreditlə əldə edin.`);
     const items = (await catalogProducts()).filter(item => essenCatalog ? isEssenProduct(item) : belongsTo(item, category, subcategory)).map(serializeProduct);
     const allowed = ['category', 'subcategory', 'gclid', 'fbclid'];
     if (essenCatalog) allowed.push('brand');
@@ -187,9 +199,9 @@ function createSeoRouter(prisma) {
     const links = items.map(item =>
       `<article class="bg-white rounded-xl shadow-sm border border-gray-200 p-4"><a href="${escape(productUrl(item))}">${item.image ? `<img src="${escape(new URL(item.image, ORIGIN).href)}" alt="${escape(item.name)}" loading="lazy" width="240" height="240" style="max-width:100%;height:180px;object-fit:contain">` : ''}<h2>${escape(item.name)}</h2></a><p>${escape(item.price)} ₼</p></article>`
     ).join('');
-    const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, url, description, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((item,index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: productUrl(item) })) } };
+    const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, url, description, ...(taxonomy ? { keywords: taxonomy.keywords } : {}), mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((item,index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: productUrl(item) })) } };
     let html = fs.readFileSync(path.join(__dirname, '../../frontend/catalog.html'), 'utf8').replace(/<title>[\s\S]*?<\/title>/, () => tags);
-    html = html.replace(/(<h1[^>]*id="catalogTitle"[^>]*>)[\s\S]*?<\/h1>/, (_,open) => open + escape(essenCatalog ? label : displayCategoryName(subcategory || category) || 'Bütün məhsullar') + '</h1>');
+    html = html.replace(/(<h1[^>]*id="catalogTitle"[^>]*>)[\s\S]*?<\/h1>/, (_,open) => open + escape(essenCatalog ? label : displayCategoryName(subcategory || category) || 'Bütün məhsullar') + `</h1>${taxonomy ? `<p id="catalogSeoIntro">${escape(description)}</p>` : ''}`);
     html = html.replace(/(<div id="productGrid" class=")hidden ([^"]*">)[\s\S]*?<\/div>/, (_,open,rest) => open + rest + links + '</div>');
     html = html.replace('</head>', () => '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script></head>');
     res.set('Cache-Control', 'no-store').type('html').send(html);

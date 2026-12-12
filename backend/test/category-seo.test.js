@@ -33,6 +33,16 @@ test('SEO delivers crawlable category content, visibility rules, category sitema
  failed=true;assert.equal((await get('/catalog.html')).status,503);assert.equal((await get('/sitemap-pages.xml')).status,503);
 });
 
+test('electric vehicle pages target child ride-on search terms', async t => {
+ const product={id:88,name:'Uşaq elektromobili',category:'Nəqliyyat',subcategory:'Elektromobillər',price:500,stock:1,placements:[],images:[]};
+ const db={product:{findMany:async()=>[product],findUnique:async()=>product},homeSection:{findMany:async()=>[]}};
+ const app=express();app.use(createSeoRouter(db));const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));t.after(()=>new Promise(r=>{server.close(r);server.closeAllConnections();}));
+ const get=path=>fetch('http://127.0.0.1:'+server.address().port+path);
+ let html=await(await get('/catalog.html?category=Nəqliyyat&subcategory=Elektromobillər')).text();
+ assert.match(html,/<title>Elektromobillər və elektromotolar — uşaq üçün maşınlar \| Essen Home<\/title>/);assert.match(html,/id="catalogSeoIntro">Uşaq üçün elektromobil, elektromoto/);assert.match(html,/"keywords":"elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili"/);
+ html=await(await get(productPath(product))).text();assert.match(html,/Uşaqlar üçün elektromobil və elektromoto seçimləri/);assert.match(html,/"keywords":"elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili"/);
+});
+
 test('product pages expose each saved specification and use meaningful search highlights', () => {
  const template='<head><title>Product</title></head><section id="view"></section>';
  const render=(name,specs,custom={})=>renderProduct(template,{id:42,name,price:150,stock:1,specs,...custom});
