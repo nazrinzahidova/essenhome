@@ -294,7 +294,9 @@ const ADMIN_CATEGORY_TREE = {
   "Təmir tikinti": [
     { group: "Divar örtükləri", items: ["Divar kağızları"] }
   ],
-  "Ev və bağ": [],
+  "Ev və bağ": [
+    { group: "İşıqlandırma", items: ["Çıraqlar"] }
+  ],
 };
 
 const ADMIN_CATEGORY_LIST = Object.keys(ADMIN_CATEGORY_TREE);

@@ -192,7 +192,9 @@ const CATEGORY_TREE = {
   "Təmir tikinti": [
     { group: "Divar örtükləri", items: ["Divar kağızları"] }
   ],
-  "Ev və bağ": [],
+  "Ev və bağ": [
+    { group: "İşıqlandırma", items: ["Çıraqlar"] }
+  ],
   "Geyim və aksesuarlar": [],
   "Xidmətlər, abunəlik və soft": [],
   "Hədiyyə sertifikatları": []
