@@ -44,10 +44,12 @@ function renderProduct(template, product) {
   const specs = productSpecifications(item.specs);
   const { displayName, customTitle, headline, summary, model } = productSearchHeading(item, specs);
   const series = specs.find(([name, value]) => /^seriya(sı)?$/i.test(name) && value.length <= 60 && !/^(var|yox|xeyr|bəli)$/i.test(value))?.[1];
-  const title = customTitle || (headline || displayName !== item.name ? `${displayName} | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
+  // Keep automatically generated titles purchase-intent focused. Product names and
+  // model numbers stay intact, while "qiyməti" matches the way shoppers search.
+  const title = customTitle || (headline || displayName !== item.name ? `${displayName} — qiyməti | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
   const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
-  const specificationDescription = `${searchName}. ${summary.join(', ')}. Essen Home.`;
+  const specificationDescription = `${searchName}. ${summary.join(', ')}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
   const savedDescription = item.seoDescription?.trim();
   const generatedDescription = savedDescription && (
     savedDescription === `${item.name} — nağd və kreditlə əldə edin` ||
@@ -71,6 +73,7 @@ function renderProduct(template, product) {
     ...(item.brand ? { brand: { '@type': 'Brand', name: item.brand } } : {}),
     ...(specs.length ? { additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) } : {}),
     offers: { '@type': 'Offer', url, priceCurrency: 'AZN', price: item.price,
+      itemCondition: 'https://schema.org/NewCondition',
       availability: `https://schema.org/${Number(item.stock) > 0 ? 'InStock' : 'OutOfStock'}`,
       seller: organization(), ...offerPolicies(item.price) }
   };

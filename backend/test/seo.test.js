@@ -27,6 +27,7 @@ test('SEO: crawler HTML, escaping, live product changes, sitemaps and error stat
   assert.match(html, /rel="canonical" href="https:\/\/essenhome.az\/mehsullar\/beko-wsre-6512-prs-707"/);
   const schema = text => JSON.parse(text.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])[0];
   assert.equal(schema(html).offers.price, 650);
+  assert.equal(schema(html).offers.itemCondition, 'https://schema.org/NewCondition');
   assert.equal(schema(html).image[0], 'https://essenhome.az/api/product-images/42');
   assert.match(html, /id="productFooter"/);
   assert.match(html, /name="twitter:title"/);

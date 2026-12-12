@@ -2,11 +2,11 @@ const headlineFields = [
   [/^çamaşırların maksimum yüklənməsi$|^yuma tutumu$/, 'Yuma tutumu'],
   [/^ekranın diaqonalı$|^ekran ölçüsü$|^ekran$/, 'Ekran'],
   [/^daxili yaddaş$|^yaddaş tutumu$|^ssd tutumu$/, 'Yaddaş'],
-  [/^ümumi (faydalı )?(həcm|tutum)$|^tutum(u)?$|^həcm(i)?$|^kasanın həcmi$|^su qabının həcmi$/, 'Tutum'],
+  [/^ümumi (faydalı )?(həcm|tutum)$|^tutum(u)?$|^həcm(i)?$|^kasanın həcmi$/, 'Tutum'],
   [/^meqapiksel sayı$/, 'Meqapiksel sayı'],
   [/^maksimal işləmə müddəti$/, 'İşləmə müddəti'],
   [/^səmərəlilik$/, 'Səmərəlilik'],
-  [/^soyutma (rejiminin )?gücü$|^güc(ü)?$/, 'Güc'],
+  [/^soyutma (rejiminin )?gücü$|^sovurma gücü$|^güc(ü)?$/, 'Güc'],
   [/^ocaq sayı$|^akkumulyatorun tutumu$|^batareya tutumu$|^platforma$|^uyğunluq$/, null]
 ];
 
