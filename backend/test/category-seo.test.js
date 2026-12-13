@@ -40,7 +40,7 @@ test('electric vehicle pages target child ride-on search terms', async t => {
  const get=path=>fetch('http://127.0.0.1:'+server.address().port+path);
  let html=await(await get('/catalog.html?category=Nəqliyyat&subcategory=Elektromobillər')).text();
  assert.match(html,/<title>Elektromobillər və elektromotolar — uşaq üçün maşınlar \| Essen Home<\/title>/);assert.match(html,/id="catalogSeoIntro">Uşaq üçün elektromobil, elektromoto/);assert.match(html,/"keywords":"elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili"/);
- html=await(await get(productPath(product))).text();assert.match(html,/Uşaqlar üçün elektromobil və elektromoto seçimləri/);assert.match(html,/"keywords":"elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili"/);
+ html=await(await get(productPath(product))).text();assert.match(html,/Uşaqlar üçün elektromobil və elektromoto seçimləri/);assert.match(html,/"keywords":"Uşaq elektromobili, Nəqliyyat, Elektromobillər, elektromobil, elektromoto, uşaq üçün maşın, akkumulyatorlu maşın, uşaq elektromobili"/);
 });
 
 test('product pages expose each saved specification and use meaningful search highlights', () => {
@@ -63,12 +63,14 @@ test('product pages expose each saved specification and use meaningful search hi
  assert.match(tv,/<title>Premier televizor — 55 düym — qiyməti \| Essen Home<\/title>/);
  assert.match(tv,/name="description" content="[^"]*4K UHD/);
  const samsungSpecs={'Ekranın diaqonalı':'32" (81 sm)'};
- const samsung=render('Televizor Samsung UE32F6000FUXRU',samsungSpecs,{brand:'Samsung',seoTitle:'Televizor Samsung UE32F6000FUXRU - 577.99 | ESSEN HOME'});
+ const samsung=render('Televizor Samsung UE32F6000FUXRU',samsungSpecs,{brand:'Samsung',category:'TV',subcategory:'Televizorlar',seoTitle:'Televizor Samsung UE32F6000FUXRU - 577.99 | ESSEN HOME'});
  assert.match(samsung,/<title>Samsung 32 düym televizor UE32F6000FUXRU — qiyməti \| Essen Home<\/title>/);
  assert.match(samsung,/<h1>Televizor Samsung UE32F6000FUXRU<\/h1>/);
  assert.match(samsung,/name="description" content="Samsung 32 düym televizor/);
  assert.equal(structured(samsung).additionalProperty[0].value,'32" (81 sm)');
  assert.equal(structured(samsung).model,'UE32F6000FUXRU');
+ assert.equal(structured(samsung).category,'TV > Televizorlar');
+ assert.match(structured(samsung).keywords,/Samsung televizor, Samsung TV, Samsung Smart TV/);
  const phoneWithModel=render('Samsung Galaxy A08 (SM-A085) 6/128 GB',{'Seriya':'Samsung Galaxy A08','Ekran':'6.7"','Daxili yaddaş':'128 GB','Operativ yaddaş':'6 GB','Akkumulyatorun tutumu':'6000 mAh'},{brand:'Samsung',subcategory:'Smartfonlar'});
  assert.match(phoneWithModel,/<h1>Samsung Galaxy A08 \(SM-A085\) 6\/128 GB<\/h1>/);
  assert.equal(structured(phoneWithModel).model,'SM-A085');
@@ -101,5 +103,5 @@ test('product pages expose each saved specification and use meaningful search hi
  assert.doesNotMatch(empty,/id="productHighlights"/);
  const instant=render('Fujifilm Instax Mini 13',null,{subcategory:'Ani çap fotoaparatları'});
  assert.match(instant,/Ani çap fotoaparatı, Instax və Polaroid modelləri/);
- assert.equal(structured(instant).keywords,'ani çap fotoaparatı, instax, polaroid, instant kamera, fujifilm instax');
+ assert.match(structured(instant).keywords,/Fujifilm Instax Mini 13, Ani çap fotoaparatları, ani çap fotoaparatı, instax, polaroid, instant kamera, fujifilm instax/);
 });

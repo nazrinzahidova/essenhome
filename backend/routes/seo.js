@@ -47,6 +47,27 @@ const PAGE_SIZE = 45000;
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const productUrl = item => ORIGIN + productPath(item);
 const xml = (root, body) => `<?xml version="1.0" encoding="UTF-8"?><${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</${root}>`;
+const isSamsungTelevision = item => item.subcategory === 'Televizorlar' && /^samsung$/i.test(item.brand?.trim() || '');
+
+// Build search terms from the actual product record rather than maintaining a
+// manually curated keyword list. This keeps new products discoverable as soon
+// as they are published, while preserving category-specific wording.
+function productSearchTerms(item, specs) {
+  const terms = [item.name, item.brand, item.category, item.subcategory];
+  const categoryTerms = CATEGORY_SEARCH_TERMS[item.subcategory]?.keywords;
+  if (categoryTerms) terms.push(...categoryTerms.split(','));
+  if (isSamsungTelevision(item)) {
+    terms.push('Samsung televizor', 'Samsung TV', 'Samsung Smart TV');
+    const screen = specs.find(([name]) => /ekranın diaqonalı|ekran ölçüsü/i.test(name))?.[1];
+    const resolution = specs.find(([name]) => /ekran icazəsi|görüntü imkanı/i.test(name))?.[1];
+    if (screen) terms.push(`${screen} Samsung televizor`);
+    if (/4k|uhd/i.test(resolution || '')) terms.push('Samsung 4K televizor', 'Samsung 4K Smart TV');
+  }
+  return [...new Set(terms
+    .map(value => String(value || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim())
+    .filter(value => value.length > 1 && value.length <= 120)
+  )].join(', ');
+}
 
 function productSearchHeading(item, specs) {
   const { headline, summary } = specificationHighlights(specs, item.subcategory);
@@ -80,9 +101,10 @@ function renderProduct(template, product) {
   // model numbers stay intact, while "qiyməti" matches the way shoppers search.
   const title = customTitle || (headline || displayName !== item.name ? `${displayName} — qiyməti | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
   const categoryContext = CATEGORY_SEARCH_TERMS[item.subcategory]?.productContext || '';
-  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
+  const samsungTvContext = isSamsungTelevision(item) ? 'Samsung televizor və Smart TV seçimləri.' : '';
+  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || samsungTvContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
-  const specificationDescription = `${searchName}. ${summary.join(', ')}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
+  const specificationDescription = `${searchName}. ${summary.join(', ')}${samsungTvContext ? `. ${samsungTvContext}` : ''}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
   const savedDescription = item.seoDescription?.trim();
   const generatedDescription = savedDescription && (
     savedDescription === `${item.name} — nağd və kreditlə əldə edin` ||
@@ -98,13 +120,15 @@ function renderProduct(template, product) {
     const parsed = new URL(item.image, ORIGIN);
     if (item.image && ['http:', 'https:'].includes(parsed.protocol)) image = parsed.href;
   } catch (_) { /* A product without a valid image is still indexable. */ }
+  const keywords = productSearchTerms(item, specs);
   const data = {
     '@context': 'https://schema.org', '@type': 'Product', name: item.name,
     description: item.description || description, sku: String(item.id), url,
+    ...(item.category || item.subcategory ? { category: [item.category, item.subcategory].filter(Boolean).join(' > ') } : {}),
+    ...(keywords ? { keywords } : {}),
     ...(model ? { model: String(model) } : {}),
     ...(image ? { image: [image] } : {}),
     ...(item.brand ? { brand: { '@type': 'Brand', name: item.brand } } : {}),
-    ...(CATEGORY_SEARCH_TERMS[item.subcategory] ? { keywords: CATEGORY_SEARCH_TERMS[item.subcategory].keywords } : {}),
     ...(specs.length ? { additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) } : {}),
     offers: { '@type': 'Offer', url, priceCurrency: 'AZN', price: item.price,
       itemCondition: 'https://schema.org/NewCondition',
