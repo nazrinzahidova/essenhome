@@ -48,6 +48,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': 
 const productUrl = item => ORIGIN + productPath(item);
 const xml = (root, body) => `<?xml version="1.0" encoding="UTF-8"?><${root} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</${root}>`;
 const isSamsungTelevision = item => item.subcategory === 'Televizorlar' && /^samsung$/i.test(item.brand?.trim() || '');
+const isHonor600Pro = item => /honor\s*600\s*pro/i.test(item.name || '');
 
 // Build search terms from the actual product record rather than maintaining a
 // manually curated keyword list. This keeps new products discoverable as soon
@@ -62,6 +63,9 @@ function productSearchTerms(item, specs) {
     const resolution = specs.find(([name]) => /ekran icazəsi|görüntü imkanı/i.test(name))?.[1];
     if (screen) terms.push(`${screen} Samsung televizor`);
     if (/4k|uhd/i.test(resolution || '')) terms.push('Samsung 4K televizor', 'Samsung 4K Smart TV');
+  }
+  if (isHonor600Pro(item)) {
+    terms.push('Honor 600 Pro', 'Honor 600 Pro 12/256 GB', 'Honor 600 Pro Golden White', 'Honor telefon', 'Honor smartfon');
   }
   return [...new Set(terms
     .map(value => String(value || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim())
@@ -102,9 +106,10 @@ function renderProduct(template, product) {
   const title = customTitle || (headline || displayName !== item.name ? `${displayName} — qiyməti | Essen Home` : item.seoTitle?.trim() || `${item.name} — qiyməti və kreditlə satış | Essen Home`);
   const categoryContext = CATEGORY_SEARCH_TERMS[item.subcategory]?.productContext || '';
   const samsungTvContext = isSamsungTelevision(item) ? 'Samsung televizor və Smart TV seçimləri.' : '';
-  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || samsungTvContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
+  const honorContext = isHonor600Pro(item) ? 'Honor 600 Pro 12/256 GB Golden White smartfon modeli.' : '';
+  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || samsungTvContext || honorContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
-  const specificationDescription = `${searchName}. ${summary.join(', ')}${samsungTvContext ? `. ${samsungTvContext}` : ''}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
+  const specificationDescription = `${searchName}. ${summary.join(', ')}${samsungTvContext ? `. ${samsungTvContext}` : ''}${honorContext ? `. ${honorContext}` : ''}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
   const savedDescription = item.seoDescription?.trim();
   const generatedDescription = savedDescription && (
     savedDescription === `${item.name} — nağd və kreditlə əldə edin` ||

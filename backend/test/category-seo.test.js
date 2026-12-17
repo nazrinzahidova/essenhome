@@ -76,6 +76,10 @@ test('product pages expose each saved specification and use meaningful search hi
  assert.equal(structured(phoneWithModel).model,'SM-A085');
  assert.match(phoneWithModel,/name="description" content="Samsung Galaxy A08\. Ekran: 6\.7&quot;, Yaddaş: 128 GB, Akkumulyatorun tutumu: 6000 mAh, Operativ yaddaş: 6 GB/);
  assert.match(phoneWithModel,/<aside id="productHighlights"[^>]*>.*<li>Seriya: Samsung Galaxy A08<\/li><li>Model kodu: SM-A085<\/li>/);
+ const honor=render('HONOR 600 Pro 12/256 GB Golden White',{'Daxili yaddaş':'256 GB','Operativ yaddaş':'12 GB'},{brand:'HONOR',subcategory:'Smartfonlar'});
+ assert.match(honor,/<title>Smartfon HONOR 600 Pro 12\/256 GB Golden White — qiyməti \| Essen Home<\/title>/);
+ assert.match(honor,/Honor 600 Pro 12\/256 GB Golden White smartfon modeli/);
+ assert.match(structured(honor).keywords,/Honor 600 Pro, Honor 600 Pro 12\/256 GB, Honor 600 Pro Golden White, Honor telefon, Honor smartfon/);
  const conditioner=render('Kondisioner Shahs SH-12H',{'Səmərəlilik':'12000 BTU'},{brand:'Shahs',seoTitle:'Kondisioner Shahs SH-12H | ESSEN HOME'});
  assert.match(conditioner,/<title>Kondisioner Shahs SH-12H — 12000 BTU — qiyməti \| Essen Home<\/title>/);
  assert.equal(structured(conditioner).model,'SH-12H');
