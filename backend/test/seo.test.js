@@ -2,6 +2,17 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');
 const { createSeoRouter } = require('../routes/seo');
+const fs = require('fs');
+const path = require('path');
+
+test('homepage exposes store and site-search structured data', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../frontend/index.html'), 'utf8');
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(\[.*?\])<\/script>/s)[1]);
+  assert.equal(schema[0]['@type'], 'WebSite');
+  assert.equal(schema[0].potentialAction['@type'], 'SearchAction');
+  assert.equal(schema[1]['@type'], 'OnlineStore');
+  assert.match(html, /property="og:locale" content="az_AZ"/);
+});
 
 test('SEO: crawler HTML, escaping, live product changes, sitemaps and error status', async t => {
   const rows = [{ id: 707, name: 'Beko WSRE 6512 PRS', description: '6 kq', brand: 'Beko', price: 650, stock: 2, updatedAt: new Date('2026-09-08'), images: [{ id: 42, position: 0, isPrimary: true }] }];
