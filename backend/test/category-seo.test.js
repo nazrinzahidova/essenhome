@@ -108,4 +108,7 @@ test('product pages expose each saved specification and use meaningful search hi
  const instant=render('Fujifilm Instax Mini 13',null,{subcategory:'Ani çap fotoaparatları'});
  assert.match(instant,/Ani çap fotoaparatı, Instax və Polaroid modelləri/);
  assert.match(structured(instant).keywords,/Fujifilm Instax Mini 13, Ani çap fotoaparatları, ani çap fotoaparatı, instax, polaroid, instant kamera, fujifilm instax/);
+ const storage=render('Saxlama qabı Schafer',null,{brand:'Schafer',subcategory:'Saxlama qabları'});
+ assert.match(storage,/qapaqlı qida saxlama qabları və plastik konteyner seçimləri/);
+ assert.match(structured(storage).keywords,/saxlama qabları, qida saxlama qabı, qapaqlı qablar, plastik konteyner, mətbəx saxlama qabı/);
 });

@@ -41,6 +41,12 @@ const CATEGORY_SEARCH_TERMS = {
     description: 'Ev üçün çıraq və işıqlandırma modellərini Essen Home-da qiymətləri ilə seçin. Rahat və müasir işıqlandırma həllərini sifariş edin.',
     keywords: 'çıraq, işıqlandırma, ev üçün çıraq, lampa, dekorativ işıqlandırma',
     productContext: 'Ev üçün çıraq və müasir işıqlandırma seçimləri.'
+  },
+  'Saxlama qabları': {
+    title: 'Saxlama qabları — qida saxlama qabı qiymətləri | Essen Home',
+    description: 'Mətbəx üçün saxlama qabları, qapaqlı qida qabları və plastik konteynerləri Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
+    keywords: 'saxlama qabları, qida saxlama qabı, qapaqlı qablar, plastik konteyner, mətbəx saxlama qabı',
+    productContext: 'Mətbəx üçün qapaqlı qida saxlama qabları və plastik konteyner seçimləri.'
   }
 };
 const PAGE_SIZE = 45000;
