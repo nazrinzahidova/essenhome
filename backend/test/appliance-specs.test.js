@@ -5,6 +5,7 @@ for(const [file,category,fn,count,split] of [
 ['appliance','Qazan dəsti','applianceSpecEntries',14,'Rəng'],
 ['appliance','Ani çap fotoaparatları','applianceSpecEntries',18,'Akkumulyatorun növü'],
 ['appliance','Divar kağızları','applianceSpecEntries',5,'Ölçüləri (E × U)'],
+['appliance','Saxlama qabları','applianceSpecEntries',8,'Material'],
 ["appliance","Sendviç və vafli hazırlayan","applianceSpecEntries",14,"Həddindən artıq qızmaya qarşı qorunma"],
 ["appliance","Tikiş maşınları","applianceSpecEntries",15,"Tikiş sürəti"],
 ["appliance","Buxarlı generatorlar","applianceSpecEntries",22,"Su qabının həcmi"],

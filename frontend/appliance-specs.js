@@ -3361,6 +3361,35 @@ const APPLIANCE_SPEC_SCHEMAS = [
       ]
     }
   ]
+},
+{
+  "category": "Saxlama qabları",
+  "rows": 4,
+  "keys": [
+    "Brend",
+    "Rəng",
+    "Növ",
+    "Əşya sayı",
+    "Material",
+    "Ölçülər",
+    "Xüsusiyyətlər",
+    "Həcm"
+  ],
+  "title": "Saxlama qabları — xüsusiyyətlər",
+  "groups": [
+    {
+      "title": "Ətraflı məlumat",
+      "fields": [
+        { "key": "Rəng", "placeholder": "məs: Sarı" },
+        { "key": "Növ", "placeholder": "məs: Qida saxlama qabı" },
+        { "key": "Əşya sayı", "placeholder": "məs: 8" },
+        { "key": "Material", "placeholder": "məs: Plastik" },
+        { "key": "Ölçülər", "placeholder": "məs: 22.5 × 22.5 × 19.5 sm" },
+        { "key": "Xüsusiyyətlər", "placeholder": "məs: Qapaqlı" },
+        { "key": "Həcm", "placeholder": "məs: 0.5 lt; 1.2 lt" }
+      ]
+    }
+  ]
 }
 ];
 function applianceSpecification(item) {
