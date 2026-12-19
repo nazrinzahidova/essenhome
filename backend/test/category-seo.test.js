@@ -111,4 +111,7 @@ test('product pages expose each saved specification and use meaningful search hi
  const storage=render('Saxlama qabı Schafer',null,{brand:'Schafer',subcategory:'Saxlama qabları'});
  assert.match(storage,/qapaqlı qida saxlama qabları və plastik konteyner seçimləri/);
  assert.match(structured(storage).keywords,/saxlama qabları, qida saxlama qabı, qapaqlı qablar, plastik konteyner, mətbəx saxlama qabı/);
+ const photoepilator=render('Fotoepilyator Philips Lumea',null,{brand:'Philips',subcategory:'Fotoepilyatorlar'});
+ assert.match(photoepilator,/IPL və fotoepilyator modelləri, evdə istifadə üçün epilyasiya cihazları/);
+ assert.match(structured(photoepilator).keywords,/fotoepilyator, lazer epilyator, IPL epilyator, ev üçün lazer epilyator, fotoepilyator qiyməti/);
 });

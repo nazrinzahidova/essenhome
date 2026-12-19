@@ -47,6 +47,18 @@ const CATEGORY_SEARCH_TERMS = {
     description: 'Mətbəx üçün saxlama qabları, qapaqlı qida qabları və plastik konteynerləri Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
     keywords: 'saxlama qabları, qida saxlama qabı, qapaqlı qablar, plastik konteyner, mətbəx saxlama qabı',
     productContext: 'Mətbəx üçün qapaqlı qida saxlama qabları və plastik konteyner seçimləri.'
+  },
+  'Epilyatorlar': {
+    title: 'Epilyatorlar — epilyator qiymətləri | Essen Home',
+    description: 'Bədən və üz üçün epilyator modellərini Essen Home-da qiymətləri ilə seçin. Nağd və kreditlə sifariş edin.',
+    keywords: 'epilyator, epilyator qiyməti, qadın epilyatoru, bədən üçün epilyator, üz üçün epilyator',
+    productContext: 'Bədən və üz üçün epilyator modelləri.'
+  },
+  'Fotoepilyatorlar': {
+    title: 'Fotoepilyatorlar — IPL və lazer epilyator qiymətləri | Essen Home',
+    description: 'IPL və fotoepilyator modellərini Essen Home-da qiymətləri ilə seçin. Ev üçün lazer epilyatorları nağd və kreditlə sifariş edin.',
+    keywords: 'fotoepilyator, lazer epilyator, IPL epilyator, ev üçün lazer epilyator, fotoepilyator qiyməti',
+    productContext: 'IPL və fotoepilyator modelləri, evdə istifadə üçün epilyasiya cihazları.'
   }
 };
 const PAGE_SIZE = 45000;
