@@ -270,6 +270,10 @@ const ADMIN_CATEGORY_TREE = {
       group: "Sağlamlıq məhsulları",
       items: ["Elektrik diş fırçaları","İrriqatorlar","Masajorlar","Termometrlər",]
     },
+    {
+      group: "Qulluq üçün cihazlar",
+      items: ["Epilyatorlar","Fotoepilyatorlar",]
+    },
   ],
   "Mebel və tekstil": [
     {
