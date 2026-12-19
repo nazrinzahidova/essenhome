@@ -3390,6 +3390,52 @@ const APPLIANCE_SPEC_SCHEMAS = [
       ]
     }
   ]
+},
+{
+  "category": "Epilyatorlar",
+  "aliases": ["Fotoepilyatorlar"],
+  "rows": 8,
+  "keys": [
+    "Brend",
+    "Növ",
+    "Rəng",
+    "Akkumulyatorun həcmi",
+    "Enerjiyığma müddəti",
+    "Təyinat",
+    "Epilyasiya növü",
+    "Başlıqların sayı",
+    "Su ilə yuma",
+    "Zəmanət",
+    "Elektrik təchizatı sistemi",
+    "Masaj",
+    "Sürətlərin sayı",
+    "Təsir sahəsi",
+    "Resurs (flaşların sayı)",
+    "Maksimal işləmə müddəti"
+  ],
+  "title": "Epilyator — xüsusiyyətlər",
+  "groups": [
+    {
+      "title": "Ətraflı məlumat",
+      "fields": [
+        { "key": "Növ", "placeholder": "məs: Fotoepilyator" },
+        { "key": "Rəng", "placeholder": "məs: Ağ" },
+        { "key": "Akkumulyatorun həcmi", "placeholder": "məs: 1000 mAh" },
+        { "key": "Enerjiyığma müddəti", "placeholder": "məs: 2 saat" },
+        { "key": "Təyinat", "placeholder": "məs: Bədən və üz üçün" },
+        { "key": "Epilyasiya növü", "placeholder": "məs: Quru" },
+        { "key": "Başlıqların sayı", "placeholder": "məs: 4" },
+        { "key": "Su ilə yuma", "type": "boolean" },
+        { "key": "Zəmanət", "placeholder": "məs: 24 ay" },
+        { "key": "Elektrik təchizatı sistemi", "placeholder": "məs: Cərəyan" },
+        { "key": "Masaj", "type": "boolean" },
+        { "key": "Sürətlərin sayı", "placeholder": "məs: 5" },
+        { "key": "Təsir sahəsi", "placeholder": "məs: 3 sm²" },
+        { "key": "Resurs (flaşların sayı)", "placeholder": "məs: 400000" },
+        { "key": "Maksimal işləmə müddəti", "placeholder": "məs: 60 dəq" }
+      ]
+    }
+  ]
 }
 ];
 function applianceSpecification(item) {
