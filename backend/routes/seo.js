@@ -73,6 +73,9 @@ const isHonor600Pro = item => /honor\s*600\s*pro/i.test(item.name || '');
 // as they are published, while preserving category-specific wording.
 function productSearchTerms(item, specs) {
   const terms = [item.name, item.brand, item.category, item.subcategory];
+  // Product-specific details make every new record more descriptive without
+  // requiring a separate manual SEO edit in the admin panel.
+  terms.push(...specs.slice(0, 6).map(([name, value]) => `${name} ${value}`));
   const categoryTerms = CATEGORY_SEARCH_TERMS[item.subcategory]?.keywords;
   if (categoryTerms) terms.push(...categoryTerms.split(','));
   if (isSamsungTelevision(item)) {
@@ -125,9 +128,10 @@ function renderProduct(template, product) {
   const categoryContext = CATEGORY_SEARCH_TERMS[item.subcategory]?.productContext || '';
   const samsungTvContext = isSamsungTelevision(item) ? 'Samsung televizor və Smart TV seçimləri.' : '';
   const honorContext = isHonor600Pro(item) ? 'Honor 600 Pro 12/256 GB Golden White smartfon modeli.' : '';
-  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || samsungTvContext || honorContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
+  const genericCategoryContext = item.subcategory ? `${displayCategoryName(item.subcategory)} kateqoriyasında məhsul seçimi.` : '';
+  const defaultDescription = `${item.name} — Essen Home. Qiymət: ${item.price} AZN. ${item.description || categoryContext || samsungTvContext || honorContext || genericCategoryContext || 'Məhsulun xüsusiyyətləri və mövcudluğu.'}`.replace(/\s+/g, ' ').trim();
   const searchName = series && item.name.toLocaleLowerCase('az').includes(series.toLocaleLowerCase('az')) ? series : displayName;
-  const specificationDescription = `${searchName}. ${summary.join(', ')}${samsungTvContext ? `. ${samsungTvContext}` : ''}${honorContext ? `. ${honorContext}` : ''}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
+  const specificationDescription = `${searchName}. ${summary.join(', ')}${samsungTvContext ? `. ${samsungTvContext}` : ''}${honorContext ? `. ${honorContext}` : ''}${!samsungTvContext && !honorContext && genericCategoryContext ? `. ${genericCategoryContext}` : ''}. Qiyməti: ${item.price} ₼. Essen Home-da nağd və kreditlə sifariş edin.`;
   const savedDescription = item.seoDescription?.trim();
   const generatedDescription = savedDescription && (
     savedDescription === `${item.name} — nağd və kreditlə əldə edin` ||

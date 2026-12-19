@@ -55,6 +55,7 @@ test('product pages expose each saved specification and use meaningful search hi
  const props=Object.fromEntries(structured(washer).additionalProperty.map(({name,value})=>[name,value]));
  assert.equal(props['Çamaşırların qurutma zamanı maksimum yüklənməsi'],'7 kq');
  assert.equal(props.Zero,'0');assert.equal(props.Steam,'Yox');
+ assert.match(structured(washer).keywords,/Çamaşırların maksimum yüklənməsi 11 kq/);
  for(const name of ['SKU','Empty','Blank'])assert.equal(props[name],undefined);
  const phone=render('Samsung 256GB',{'Daxili yaddaş':'256 GB','Operativ yaddaş':'8 GB','Qoşulma':['Wi-Fi','Bluetooth']});
  assert.match(phone,/<title>Samsung 256GB — qiyməti \| Essen Home<\/title>/);
